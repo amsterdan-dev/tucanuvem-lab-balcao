@@ -1,0 +1,8 @@
+name: eshop-livro
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - 127.0.0.1:${ESHOP_API_PORT:-5214}:8080
