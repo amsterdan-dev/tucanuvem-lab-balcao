@@ -13,5 +13,5 @@ public sealed class Product
     public bool Active { get; set; } = true;
     public Guid Revision { get; set; } = Guid.NewGuid();
 
-    public bool CanReserve(int quantity) => Active && quantity > 0 && quantity < Available;
+    public bool CanReserve(int quantity) => Active && quantity > 0 && quantity <= Available;
 }
