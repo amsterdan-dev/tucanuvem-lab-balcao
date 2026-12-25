@@ -1,5 +1,7 @@
 # Glossário do Balcão
 
+Este glossário registra os termos do domínio introduzidos a cada capítulo.
+
 | Termo | Significado no projeto | Introduzido em |
 | --- | --- | --- |
 | Carrinho | Lista do que o cliente quer comprar; adicionar um item não separa estoque. | Capítulo 01 |
