@@ -1,0 +1,15 @@
+services:
+  api:
+    build:
+      target: development
+    environment:
+      DOTNET_WATCH_SUPPRESS_STATIC_FILE_HANDLING: 'true'
+    develop:
+      watch:
+        - action: sync
+          path: ./src
+          target: /src/src
+          ignore: ['**/bin/', '**/obj/', '**/*.csproj', '**/packages.lock.json']
+        - action: rebuild
+          path: ./src
+          include: ['**/*.csproj', '**/packages.lock.json']

@@ -1,0 +1,11 @@
+.git
+.local
+.env*
+**/bin
+**/obj
+**/node_modules
+**/.output
+**/test-results
+**/playwright-report
+**/.tanstack/
+**/.nitro/
