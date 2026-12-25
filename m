@@ -12,5 +12,13 @@ case "$cmd" in
     exec docker compose up --build -d "$@" ;;
   down) exec docker compose down "$@" ;;
   curl) exec docker run "${work[@]}" --network host "$sdk" curl "$@" ;;
+# Balcão · comando
+  dotnet|shell)
+    mkdir -p .local/nuget
+    tty=(-i)
+    if [[ -t 0 && -t 1 ]]; then tty+=(-t); fi
+    if [[ $cmd == shell ]]; then cmd=bash; fi
+    exec docker run "${work[@]}" "${tty[@]}" -e HOME=/tmp -e DOTNET_CLI_HOME=/tmp \
+      -e NUGET_PACKAGES=/workspace/.local/nuget "$sdk" "$cmd" "$@" ;;
   *) echo "Comando desconhecido: $cmd" >&2; exit 2 ;;
 esac
